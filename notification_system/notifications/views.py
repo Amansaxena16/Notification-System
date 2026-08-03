@@ -1,6 +1,7 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from django.db.models import Count
 from django.shortcuts import get_object_or_404
 
 from .models import NotificationEvent, NotificationDelivery
@@ -45,3 +46,21 @@ class EventStatusView(APIView):
         event = get_object_or_404(NotificationEvent, event_id=event_id)
         serializer = EventStatusSerializer(event)
         return Response(serializer.data)
+
+
+class DeliveryStatsView(APIView):
+    """Count of deliveries per channel, broken down by status."""
+
+    def get(self, request):
+        rows = (
+            NotificationDelivery.objects
+            .values('channel', 'status')
+            .annotate(count=Count('delivery_id'))
+        )
+
+        stats = {}
+        for row in rows:
+            channel_stats = stats.setdefault(row['channel'], {})
+            channel_stats[row['status']] = row['count']
+
+        return Response(stats)

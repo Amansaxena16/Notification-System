@@ -18,30 +18,30 @@ Small steps, do them in order. Check one off, then move to the next.
 - [x] If lock not acquired, skip the send (someone else is already handling it)
 - [x] Before sending, check Postgres: if status is already `delivered`, skip
 
-## Step 4 — Retry with backoff
-- [ ] Add `bind=True, max_retries=5` to each task
-- [ ] On failure, call `self.retry(exc=exc, countdown=backoff)` with exponential backoff
-- [ ] Test by making the fake provider fail on purpose and watch retries happen
+## Step 4 — Retry with backoff ✅ done
+- [x] Add `bind=True, max_retries=5` to each task
+- [x] On failure, call `self.retry(exc=exc, countdown=backoff)` with exponential backoff
+- [x] Test by making the fake provider fail on purpose and watch retries happen
 
-## Step 5 — Dead letter handling
-- [ ] After 5 failed attempts, set delivery status to `dead_letter`
-- [ ] Log it clearly so you can find dead-lettered deliveries later
+## Step 5 — Dead letter handling ✅ done
+- [x] After 5 failed attempts, set delivery status to `dead_letter`
+- [x] Log it clearly so you can find dead-lettered deliveries later
 
-## Step 6 — Rate limiting
-- [ ] Before each provider call, check a Redis counter (`INCR` + `EXPIRE`)
-- [ ] If over the per-second limit, delay or reject the send
+## Step 6 — Rate limiting ✅ done
+- [x] Before each provider call, check a Redis counter (`INCR` + `EXPIRE`)
+- [x] If over the per-second limit, delay or reject the send
 
-## Step 7 — Delivery stats view
-- [ ] Add a simple endpoint or admin view showing count of delivered/failed per channel
+## Step 7 — Delivery stats view ✅ done
+- [x] Add a simple endpoint or admin view showing count of delivered/failed per channel
 - [ ] (Optional) turn it into the materialized view from the design doc later
 
-## Step 8 — Tests
-- [ ] Write one test: sending the same event twice does not create duplicate deliveries
-- [ ] Write one test: a failed send retries and eventually goes to `dead_letter`
+## Step 8 — Tests ✅ done
+- [x] Write one test: sending the same event twice does not create duplicate deliveries
+- [x] Write one test: a failed send retries and eventually goes to `dead_letter`
 
-## Step 9 — README
-- [ ] Add setup instructions (how to run Kafka, Redis, Celery worker, Django server)
-- [ ] Paste in the architecture diagram from `System_Design_Doc.md`
+## Step 9 — README ✅ done
+- [x] Add setup instructions (how to run Kafka, Redis, Celery worker, Django server)
+- [x] Paste in the architecture diagram from `System_Design_Doc.md`
 
 ---
 Tip: after each step, run the consumer + a test event through the API and check the
