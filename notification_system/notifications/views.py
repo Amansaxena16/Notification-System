@@ -1,4 +1,6 @@
 from rest_framework.views import APIView
+from rest_framework.generics import ListAPIView
+from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from rest_framework import status
 from django.db.models import Count
@@ -9,7 +11,27 @@ from .serializers import NotificationEventCreateSerializer, EventStatusSerialize
 from .kafka.producer import publish_notification_event
 
 
-class EventIngestView(APIView):
+class EventListPagination(PageNumberPagination):
+    page_size = 20
+    page_size_query_param = 'page_size'
+    max_page_size = 100
+
+
+class EventIngestView(ListAPIView):
+    """GET: most recent events first, each with its per-channel delivery status.
+    POST: ingest a new event and fan it out to the requested channels.
+    """
+
+    serializer_class = EventStatusSerializer
+    pagination_class = EventListPagination
+
+    def get_queryset(self):
+        return (
+            NotificationEvent.objects
+            .prefetch_related('deliveries')
+            .order_by('-created_at')
+        )
+
     def post(self, request):
         serializer = NotificationEventCreateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)

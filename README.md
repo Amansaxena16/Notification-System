@@ -98,6 +98,11 @@ POST /api/v1/events/
 → 202 { "event_id": "uuid", "status": "queued" }
 ```
 
+**List recent events** (paginated, newest first, with nested per-channel delivery status)
+```
+GET /api/v1/events/?page=1&page_size=20
+```
+
 **Check delivery status for an event**
 ```
 GET /api/v1/events/{event_id}/

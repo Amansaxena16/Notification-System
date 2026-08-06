@@ -22,4 +22,4 @@ class EventStatusSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = NotificationEvent
-        fields = ['event_id', 'event_type', 'deliveries']
+        fields = ['event_id', 'event_type', 'user_id', 'created_at', 'deliveries']
